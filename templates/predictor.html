@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Price Predictor</h1>
+
+{% if predicted_price %}
+<div class="result-box">
+    <strong>Estimated Price: ₹{{ "{:,.0f}".format(predicted_price) }}</strong>
+</div>
+{% endif %}
+{% if error %}
+<div class="error-box">{{ error }}</div>
+{% endif %}
+
+<form method="POST">
+    <div class="grid">
+        <div>
+            <label>Brand
+                <select name="brand_name" required>
+                    {% for b in brands %}<option value="{{ b }}">{{ b }}</option>{% endfor %}
+                </select>
+            </label>
+            <label>Processor Brand
+                <select name="processor_brand" required>
+                    {% for p in processor_brands %}<option value="{{ p }}">{{ p }}</option>{% endfor %}
+                </select>
+            </label>
+            <label>OS
+                <select name="os" required>
+                    {% for o in os_options %}<option value="{{ o }}">{{ o }}</option>{% endfor %}
+                </select>
+            </label>
+            <label>RAM (GB) <input type="number" name="ram_capacity" step="1" value="8" required></label>
+            <label>Internal Memory (GB) <input type="number" name="internal_memory" step="1" value="128" required></label>
+            <label>Battery Capacity (mAh) <input type="number" name="battery_capacity" value="5000" required></label>
+            <label>Screen Size (in) <input type="number" step="0.01" name="screen_size" value="6.5" required></label>
+            <label>Refresh Rate (Hz) <input type="number" name="refresh_rate" value="120" required></label>
+        </div>
+        <div>
+            <label>Number of CPU Cores <input type="number" name="num_cores" value="8" required></label>
+            <label>Processor Speed (GHz) <input type="number" step="0.1" name="processor_speed" value="2.5" required></label>
+            <label>Resolution
+                <select name="resolution" required>
+                    <option value="1080x2400">1080 x 2400</option>
+                    <option value="1440x3200">1440 x 3200</option>
+                    <option value="720x1600">720 x 1600</option>
+                </select>
+            </label>
+            <label>Number of Rear Cameras <input type="number" name="num_rear_cameras" value="3" required></label>
+            <label>Primary Rear Camera (MP) <input type="number" name="primary_camera_rear" value="50" required></label>
+            <label>Front Camera (MP) <input type="number" name="primary_camera_front" value="16"></label>
+            <label>Rating (0-100) <input type="number" name="rating" value="80"></label>
+            <label>Fast Charging (Watts, 0 if none) <input type="number" name="fast_charging" value="33"></label>
+        </div>
+    </div>
+
+    <label><input type="checkbox" name="has_5g" value="1" style="width:auto;display:inline;"> Has 5G</label>
+    <label><input type="checkbox" name="has_nfc" value="1" style="width:auto;display:inline;"> Has NFC</label>
+    <label><input type="checkbox" name="has_ir_blaster" value="1" style="width:auto;display:inline;"> Has IR Blaster</label>
+    <label><input type="checkbox" name="fast_charging_available" value="1" checked style="width:auto;display:inline;"> Fast Charging Available</label>
+    <label><input type="checkbox" name="extended_memory_available" value="1" style="width:auto;display:inline;"> Expandable Storage</label>
+
+    <button type="submit">Predict Price</button>
+</form>
+{% endblock %}

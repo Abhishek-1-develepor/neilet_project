@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Phone Recommendations</h1>
+
+<form method="POST">
+    <label>Pick a phone you like
+        <select name="model_name" required>
+            {% for m in model_names %}
+                <option value="{{ m }}" {% if m == selected_model %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Number of recommendations
+        <input type="number" name="top_n" value="5" min="1" max="10">
+    </label>
+    <button type="submit">Get Recommendations</button>
+</form>
+
+{% if error %}
+<div class="error-box">{{ error }}</div>
+{% endif %}
+
+{% if results %}
+<h2>Similar to: {{ selected_model }}</h2>
+<table>
+    <tr>
+        <th>Brand</th><th>Model</th><th>Price</th><th>Rating</th>
+        <th>RAM</th><th>Storage</th><th>Battery</th><th>Camera</th><th>Screen</th>
+    </tr>
+    {% for r in results %}
+    <tr>
+        <td>{{ r.brand_name }}</td>
+        <td>{{ r.model }}</td>
+        <td>₹{{ "{:,.0f}".format(r.price) }}</td>
+        <td>{{ r.rating }}</td>
+        <td>{{ r.ram_capacity|int }} GB</td>
+        <td>{{ r.internal_memory|int }} GB</td>
+        <td>{{ r.battery_capacity|int }} mAh</td>
+        <td>{{ r.primary_camera_rear|int }} MP</td>
+        <td>{{ r.screen_size }}"</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

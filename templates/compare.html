@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Compare Phones</h1>
+
+<form method="POST">
+    <div class="grid">
+        <label>Phone A
+            <select name="model_a" required>
+                {% for m in model_names %}<option value="{{ m }}">{{ m }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>Phone B
+            <select name="model_b" required>
+                {% for m in model_names %}<option value="{{ m }}">{{ m }}</option>{% endfor %}
+            </select>
+        </label>
+    </div>
+    <button type="submit">Compare</button>
+</form>
+
+{% if error %}<div class="error-box">{{ error }}</div>{% endif %}
+
+{% if phones %}
+<table>
+    <tr><th>Spec</th>{% for p in phones %}<th>{{ p.model }}</th>{% endfor %}</tr>
+    <tr><td>Brand</td>{% for p in phones %}<td>{{ p.brand_name }}</td>{% endfor %}</tr>
+    <tr><td>Price</td>{% for p in phones %}<td>₹{{ "{:,.0f}".format(p.price) }}</td>{% endfor %}</tr>
+    <tr><td>Rating</td>{% for p in phones %}<td>{{ p.rating }}</td>{% endfor %}</tr>
+    <tr><td>RAM</td>{% for p in phones %}<td>{{ p.ram_capacity|int }} GB</td>{% endfor %}</tr>
+    <tr><td>Storage</td>{% for p in phones %}<td>{{ p.internal_memory|int }} GB</td>{% endfor %}</tr>
+    <tr><td>Battery</td>{% for p in phones %}<td>{{ p.battery_capacity|int }} mAh</td>{% endfor %}</tr>
+    <tr><td>Screen</td>{% for p in phones %}<td>{{ p.screen_size }}"</td>{% endfor %}</tr>
+    <tr><td>Rear Camera</td>{% for p in phones %}<td>{{ p.primary_camera_rear|int }} MP</td>{% endfor %}</tr>
+    <tr><td>5G</td>{% for p in phones %}<td>{{ "Yes" if p.has_5g else "No" }}</td>{% endfor %}</tr>
+    <tr><td>NFC</td>{% for p in phones %}<td>{{ "Yes" if p.has_nfc else "No" }}</td>{% endfor %}</tr>
+</table>
+{% endif %}
+{% endblock %}

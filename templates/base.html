@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Smartphone Recommender{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; color: #222; }
+        nav a { margin-right: 16px; text-decoration: none; color: #2563eb; font-weight: bold; }
+        form label { display: block; margin-top: 10px; font-size: 14px; }
+        form input, form select { width: 100%; padding: 6px; margin-top: 2px; box-sizing: border-box; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+        button { margin-top: 20px; padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+        th { background: #f3f4f6; }
+        .result-box { margin-top: 20px; padding: 16px; background: #ecfdf5; border: 1px solid #10b981; border-radius: 6px; }
+        .error-box { margin-top: 20px; padding: 12px; background: #fef2f2; border: 1px solid #ef4444; border-radius: 6px; color: #b91c1c; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/predictor">Price Predictor</a>
+        <a href="/recommend">Recommendations</a>
+        <a href="/compare">Compare</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>
